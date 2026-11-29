@@ -61,5 +61,11 @@
     "title": "Git",
     "img_logo": "assets/img/technology_logos/Git.png",
     "category": "DevOps & tools"
+  },
+  {
+    "title": "Kubernetes",
+    "category": "DevOps & tools",
+    "cheatSheetLink": "cheat-sheets/kubernetes.html",
+    "img_logo": "assets/img/technology_logos/kubernetes.png"
   }
 ]
