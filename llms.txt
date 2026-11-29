@@ -31,8 +31,15 @@
 
 ## Skills
 
-- Backend: Laravel, Symfony, Express, Java, PHP, Python, Spring, Django
+- Backend: PHP, Symfony, Laravel, Node.js / Express, Java
 - Frontend: React, JavaScript
-- Databases: MySQL, PostgreSQL, MongoDB, Talend
-- DevOps & tools: VS Code, IntelliJ, Git, Github, Docker, NetBeans, Android Studio, Kubernetes
-- Mobile: Android, Flutter
+- Databases: MySQL, PostgreSQL, MongoDB
+- DevOps & tools: Docker, Git
+
+## Certifications
+
+- [OCI Generative AI Professional](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), Oracle (Oct. 2025)
+- [Ibexa DXP 4.6 Advanced Developer](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), Ibexa (Dec. 2024)
+- [Ibexa DXP 4.6 Developer](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), Ibexa (Mar. 2024)
+- [DevOps Pre-Requisite & Docker](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), KodeKloud (Oct. 2023)
+- [CCNA: Introduction to Networks](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), Cisco (May 2022)

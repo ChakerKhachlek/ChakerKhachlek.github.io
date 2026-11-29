@@ -589,13 +589,6 @@ footer {
   min-width: 0;
 }
 
-.tech-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
-}
 
 .tech-card-title {
   color: #fff;
@@ -605,24 +598,8 @@ footer {
   text-overflow: ellipsis;
 }
 
-.tech-card-pct {
-  color: #9ca3af;
-  font-size: 0.8rem;
-}
 
-.tech-card-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: #2f2f2f;
-  overflow: hidden;
-}
 
-.tech-card-bar i {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #e5e7eb, #4ade80);
-}
 
 .tech-card-link {
   display: inline-block;
@@ -1146,4 +1123,100 @@ a.contact-card:hover .contact-card-arrow {
 .seo-static a {
   color: #4ade80;
   margin-left: 6px;
+}
+
+.tech-card-category {
+  margin-top: 4px;
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* ---- certifications ---- */
+.cert-intro {
+  margin: 12px 0 0;
+  color: #b8bcc4;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cert-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 22px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.14), transparent 55%),
+    #1b1b1b;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: #facc15;
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(250, 204, 21, 0.15);
+  outline: none;
+}
+
+.cert-medal {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fde68a, #ca8a04);
+  margin-bottom: 6px;
+}
+
+.cert-medal svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #1b1b1b;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.cert-medal svg .star {
+  fill: #1b1b1b;
+  stroke: none;
+}
+
+.cert-issuer {
+  color: #facc15;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cert-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.cert-meta {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.cert-link {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #facc15;
+  font-size: 0.9rem;
 }
