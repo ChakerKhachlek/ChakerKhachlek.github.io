@@ -8,7 +8,8 @@ assets/json/technologies.json:
   - a plain-HTML copy of both lists inside <noscript> in index.html,
   - the schema.org structured data (JSON-LD) in index.html,
   - llms.txt, a plain-text summary of the site for AI tools,
-  - sitemap.xml, listing every public page of the site.
+  - sitemap.xml, listing every public page of the site,
+  - the Certifications section of index.html, from assets/json/certifications.json.
 
 Run it after any change to the site:  python3 scripts/build_seo.py
 Check that the generated files are up to date (used in CI):  python3 scripts/build_seo.py --check
@@ -58,6 +59,10 @@ def technologies():
     return json.loads((ROOT / "assets/json/technologies.json").read_text(encoding="utf-8"))
 
 
+def certifications():
+    return json.loads((ROOT / "assets/json/certifications.json").read_text(encoding="utf-8"))
+
+
 def tech_list(project):
     return [t.strip() for t in project.get("technologies", "").split(",") if t.strip()]
 
@@ -78,7 +83,7 @@ def end_year(project):
     return years[-1] if years else None
 
 
-def json_ld(projects, techs):
+def json_ld(projects, techs, certs):
     items = []
     for i, p in enumerate(projects, 1):
         work = {
@@ -98,7 +103,11 @@ def json_ld(projects, techs):
                 work["subjectOf"] = [{"@type": "WebPage", "name": l["label"], "url": l["url"]}
                                      for l in p["links"][1:]]
         items.append({"@type": "ListItem", "position": i, "item": work})
-    person = dict(PERSON, knowsAbout=[t["title"] for t in techs])
+    credentials = [{"@type": "EducationalOccupationalCredential", "name": c["title"],
+                    "credentialCategory": "certification",
+                    "recognizedBy": {"@type": "Organization", "name": c["issuer"]},
+                    "dateCreated": end_year(c), "url": c["url"]} for c in certs]
+    person = dict(PERSON, knowsAbout=[t["title"] for t in techs], hasCredential=credentials)
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -142,7 +151,28 @@ def technologies_noscript(techs):
             + "\n".join(rows) + "\n                    </ul>\n                </noscript>\n")
 
 
-def llms_txt(projects, techs):
+MEDAL = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/>'
+         '<path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/><path d="m12 6 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2'
+         '-1.6-1.5L11 8z" class="star"/></svg>')
+
+
+def certifications_html(certs):
+    """The Certifications section: plain HTML, so every visitor and crawler sees it."""
+    cards = []
+    for c in certs:
+        cards.append(
+            f'                <a class="cert-card" href="{e(c["url"])}" target="_blank" rel="noopener">\n'
+            f'                    <span class="cert-medal">{MEDAL}</span>\n'
+            f'                    <span class="cert-issuer">{e(c["issuer"])}</span>\n'
+            f'                    <h3 class="cert-title">{e(c["title"])}</h3>\n'
+            f'                    <span class="cert-meta">{e(c["date"])} · {e(c["skills"])}</span>\n'
+            f'                    <span class="cert-link">View credential ↗</span>\n'
+            f'                </a>'
+        )
+    return '            <div class="cert-grid">\n' + "\n".join(cards) + "\n            </div>\n"
+
+
+def llms_txt(projects, techs, certs):
     lines = [
         "# Chaker Khachlek",
         "",
@@ -171,6 +201,8 @@ def llms_txt(projects, techs):
     for t in techs:
         groups.setdefault(t.get("category", "Other"), []).append(t["title"])
     lines += ["", "## Skills", ""] + [f"- {c}: {', '.join(n)}" for c, n in groups.items()]
+    lines += ["", "## Certifications", ""] + [f"- [{c['title']}]({c['url']}), {c['issuer']} ({c['date']})"
+                                              for c in certs]
     return "\n".join(lines) + "\n"
 
 
@@ -210,12 +242,13 @@ def replace_block(text, name, content):
 
 def main():
     check = "--check" in sys.argv[1:]
-    projects, techs = ordered_projects(), technologies()
+    projects, techs, certs = ordered_projects(), technologies(), certifications()
     page = INDEX.read_text(encoding="utf-8")
-    page = replace_block(page, "jsonld", json_ld(projects, techs))
+    page = replace_block(page, "jsonld", json_ld(projects, techs, certs))
+    page = replace_block(page, "certifications", certifications_html(certs))
     page = replace_block(page, "projects", projects_noscript(projects))
     page = replace_block(page, "technologies", technologies_noscript(techs))
-    outputs = {INDEX: page, ROOT / "llms.txt": llms_txt(projects, techs), ROOT / "sitemap.xml": sitemap()}
+    outputs = {INDEX: page, ROOT / "llms.txt": llms_txt(projects, techs, certs), ROOT / "sitemap.xml": sitemap()}
 
     stale = [p for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if check:
