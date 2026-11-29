@@ -34,7 +34,7 @@
 - Backend: PHP, Symfony, Laravel, Node.js / Express, Java
 - Frontend: React, JavaScript
 - Databases: MySQL, PostgreSQL, MongoDB
-- DevOps & tools: Docker, Git
+- DevOps & tools: Docker, Git, Kubernetes
 
 ## Certifications
 
