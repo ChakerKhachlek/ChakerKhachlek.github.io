@@ -36,6 +36,13 @@
 - Databases: MySQL, PostgreSQL, MongoDB
 - DevOps & tools: Docker, Git, Kubernetes
 
+## Education and awards
+
+- Award: End-of-year project winner, ESPRIT (June 2022). Medal awarded at the Project Bal for the best application among the 3rd-year (3A) student projects.
+- Engineering Degree in Computer Science, Web Technologies, École Supérieure Privée d'Ingénierie et de Technologies (ESPRIT), Ariana, Tunisia, 2021 – 2024
+- International Exchange, Data Intelligence, ESEO Grande École d'Ingénieurs (ESEO), Vélizy, France, 2023 – 2024
+- Applied Bachelor's Degree in Computer Science, Information Systems Development, Institut Supérieur des Études Technologiques de Radès (ISET Radès), Radès, Tunisia, 2019 – 2021
+
 ## Certifications
 
 - [OCI Generative AI Professional](https://www.linkedin.com/in/chaker-khachlek/details/certifications/), Oracle (Oct. 2025)
