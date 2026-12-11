@@ -1220,3 +1220,132 @@ a.contact-card:hover .contact-card-arrow {
   color: #facc15;
   font-size: 0.9rem;
 }
+
+/* ---- education & awards ---- */
+.edu-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.award-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 30px;
+  border-radius: 20px;
+  border: 1px solid #facc15;
+  background:
+    radial-gradient(circle at 0% 50%, rgba(250, 204, 21, 0.22), transparent 55%),
+    #1b1b1b;
+  color: #fff;
+  box-shadow: 0 14px 40px rgba(250, 204, 21, 0.12);
+}
+
+.award-icon {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde68a, #ca8a04);
+  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.15);
+}
+
+.award-icon svg,
+.edu-icon svg {
+  fill: none;
+  stroke: #1b1b1b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.award-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.award-label {
+  color: #facc15;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.award-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: bold;
+  margin: 6px 0 8px;
+}
+
+.award-detail {
+  margin: 0;
+  color: #c5c9d0;
+  line-height: 1.6;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 22px;
+  border-radius: 18px;
+  border: 1px solid #2f2f2f;
+  background: #1b1b1b;
+  color: #fff;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+  border-color: #555;
+}
+
+.edu-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 4px;
+}
+
+.edu-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.edu-school {
+  color: #4ade80;
+  font-size: 0.85rem;
+}
+
+.edu-title {
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.edu-place {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 576px) {
+  .award-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px;
+  }
+}

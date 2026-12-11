@@ -1,0 +1,35 @@
+{
+  "awards": [
+    {
+      "title": "End-of-year project winner",
+      "issuer": "ESPRIT",
+      "date": "June 2022",
+      "detail": "Medal awarded at the Project Bal for the best application among the 3rd-year (3A) student projects."
+    }
+  ],
+  "diplomas": [
+    {
+      "title": "Engineering Degree in Computer Science, Web Technologies",
+      "school": "ESPRIT",
+      "school_full": "École Supérieure Privée d'Ingénierie et de Technologies",
+      "place": "Ariana, Tunisia",
+      "date": "2021 – 2024",
+      "credential": "degree"
+    },
+    {
+      "title": "International Exchange, Data Intelligence",
+      "school": "ESEO",
+      "school_full": "ESEO Grande École d'Ingénieurs",
+      "place": "Vélizy, France",
+      "date": "2023 – 2024"
+    },
+    {
+      "title": "Applied Bachelor's Degree in Computer Science, Information Systems Development",
+      "school": "ISET Radès",
+      "school_full": "Institut Supérieur des Études Technologiques de Radès",
+      "place": "Radès, Tunisia",
+      "date": "2019 – 2021",
+      "credential": "degree"
+    }
+  ]
+}
