@@ -194,7 +194,7 @@
   },
   {
     "title": "Ecowarriors",
-    "date": "Jan. 2023 - Jun. 2023",
+    "date": "Jan. 2022 - Jun. 2022",
     "img_link": "assets/img/projects/ecowarriors/stou-water-nature-clan-image-no-text-only-logo-color-1e90ff-979c121b-cbb3-4d78-8009-47de84ebca37.webp",
     "description": "The platform presents a gamified experience, introducing an innovative approach that seamlessly integrates social networks, gaming, and education, all while fostering environmental preservation and sustainable development. A module validates real-life quests completed by players, allowing the upload of videos or images as proof. The platform employs AI to generate avatars using the stable broadcast API. A dynamic system of experience points and rewards adapts based on the player's level, creating a personalized and evolving journey. Complementing this, a real-time chat module and notifications enhance user engagement. Furthermore, the platform introduces collectible cards, offering a tangible and rewarding aspect to the gaming experience. Players can level up, achieving milestone badges that unlock unique rewards, creating an immersive and motivating ecosystem for users.",
     "technologies": "React , Express, Node JS, MongoDB, Digital Ocean, Websockets, JWT",
