@@ -10,7 +10,9 @@ assets/json/technologies.json:
   - llms.txt, a plain-text summary of the site for AI tools,
   - sitemap.xml, listing every public page of the site,
   - the Certifications section of index.html, from assets/json/certifications.json,
-  - the Education & Awards section of index.html, from assets/json/education.json.
+  - the Education & Awards section of index.html, from assets/json/education.json,
+  - about.html, a "Who is Chaker Khachlek?" page of short factual answers (FAQPage) for
+    search and AI answer engines.
 
 Run it after any change to the site:  python3 scripts/build_seo.py
 Check that the generated files are up to date (used in CI):  python3 scripts/build_seo.py --check
@@ -30,14 +32,23 @@ PERSON = {
     "@type": "Person",
     "@id": SITE + "#person",
     "name": "Chaker Khachlek",
+    "alternateName": ["Chaker KHACHLEK", "Solari"],
+    "givenName": "Chaker",
+    "familyName": "Khachlek",
     "jobTitle": "Backend Software Engineer",
-    "description": "Backend software engineer and web developer in Paris, specialised in PHP, Symfony and "
-                   "real-time web applications. Creator of Loasis and Open Prompt Registry.",
+    "description": "Backend software engineer, web developer and independent game developer based in Paris, "
+                   "specialised in PHP, Symfony and real-time web applications. Creator of Guardians of "
+                   "Solaria, Loasis, the Symfony 8 Certification Lab and Open Prompt Registry.",
+    "knowsLanguage": ["French", "English", "Arabic"],
+    "mainEntityOfPage": SITE + "about.html",
     "url": SITE,
     "image": SITE + "assets/img/photo_portfolio.png",
     "email": "mailto:chaker.khachlek@gmail.com",
     "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
-    "sameAs": ["https://www.linkedin.com/in/chaker-khachlek/", "https://github.com/ChakerKhachlek"],
+    "sameAs": ["https://www.linkedin.com/in/chaker-khachlek/",
+               "https://www.linkedin.com/in/chaker-khachlek-4894821a3/",
+               "https://github.com/ChakerKhachlek",
+               "https://twitter.com/KhachlekChaker"],
 }
 
 
@@ -217,6 +228,127 @@ def education_html(edu):
             + "\n                </div>\n")
 
 
+def about_qa(projects, techs, certs, edu):
+    """Short factual questions and answers about Chaker Khachlek, from the site's data."""
+    featured = [p for p in projects if p.get("featured")]
+    def proj(p):
+        link = p["links"][0]["url"] if p.get("links") else SITE + "#projects"
+        return f'{p["title"]} ({p.get("date", "")}): {p.get("tagline") or p["description"]}', link
+    groups = {}
+    for t in techs:
+        groups.setdefault(t.get("category", "Other"), []).append(t["title"])
+    award = edu["awards"][0] if edu["awards"] else None
+    return [
+        ("Who is Chaker Khachlek?",
+         "Chaker Khachlek (also written Chaker KHACHLEK, known online as Solari) is a backend software "
+         "engineer, web developer and independent game developer based in Paris, France. Chaker works as a "
+         "web developer at SQLI on PHP, Symfony, Ibexa and Shopware projects, and builds and ships personal "
+         "products: Guardians of Solaria, a co-op action RPG on Google Play; Loasis, a real-time multiplayer "
+         "browser game; the Symfony 8 Certification Lab; and Open Prompt Registry.", []),
+        ("What has Chaker Khachlek built?",
+         "Featured projects by Chaker Khachlek:", [proj(p) for p in featured]),
+        ("What technologies does Chaker Khachlek work with?",
+         "; ".join(f"{c}: {', '.join(n)}" for c, n in groups.items()) + ". Also Unity and C# for games, "
+         "Next.js and TypeScript for web apps, and AI-assisted development with Claude Code.", []),
+        ("Where did Chaker Khachlek study?",
+         "; ".join(f'{d["title"]} at {d["school_full"]} ({d["school"]}), {d["place"]}, {d["date"]}'
+                   for d in edu["diplomas"]) + ".", []),
+        ("What awards and certifications does Chaker Khachlek hold?",
+         (f'Award: {award["title"]}, {award["issuer"]}, {award["date"]}. {award["detail"]} ' if award else "")
+         + "Certifications: " + "; ".join(f'{c["title"]} ({c["issuer"]}, {c["date"]})' for c in certs) + ".",
+         []),
+        ("How can I contact Chaker Khachlek?",
+         "By email at chaker.khachlek@gmail.com, on LinkedIn (linkedin.com/in/chaker-khachlek) or on "
+         "GitHub (github.com/ChakerKhachlek). The portfolio is at chakerkhachlek.github.io.", []),
+    ]
+
+
+def about_page(projects, techs, certs, edu):
+    qa = about_qa(projects, techs, certs, edu)
+    def plain(answer, items):
+        return answer + ("" if not items else " " + " ".join(f"{t} {u}" for t, u in items))
+    faq = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "@id": SITE + "about.html#page", "url": SITE + "about.html",
+         "name": "About Chaker Khachlek", "isPartOf": {"@id": SITE + "#website"},
+         "mainEntity": {"@id": PERSON["@id"]}},
+        {"@type": "FAQPage", "@id": SITE + "about.html#faq", "url": SITE + "about.html",
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": plain(a, items)}} for q, a, items in qa]},
+        dict(PERSON, url=SITE),
+    ]}
+    body = []
+    for q, a, items in qa:
+        lis = "".join(f'\n                <li><a href="{e(u)}">{e(t.split(" (")[0])}</a>{e(t[len(t.split(" (")[0]):])}</li>'
+                      for t, u in items)
+        body.append(f'        <section>\n            <h2>{e(q)}</h2>\n            <p>{e(a)}</p>'
+                    + (f"\n            <ul>{lis}\n            </ul>" if items else "") + "\n        </section>")
+    ld = json.dumps(faq, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    desc = ("Who is Chaker Khachlek? Backend software engineer, web developer and independent game developer "
+            "in Paris: projects, skills, education, awards, certifications and contact.")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Generated by scripts/build_seo.py from assets/json; do not edit by hand. -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8K4Z6ZJ7WC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {{ dataLayer.push(arguments); }}
+        gtag('js', new Date());
+
+        gtag('config', 'G-8K4Z6ZJ7WC');
+    </script>
+    <meta charset="utf-8">
+    <title>Who is Chaker Khachlek? Backend engineer, web and game developer</title>
+    <meta name="description" content="{e(desc)}">
+    <meta name="author" content="Chaker Khachlek">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="{SITE}about.html">
+    <link rel="me" href="https://github.com/ChakerKhachlek">
+    <link rel="me" href="https://www.linkedin.com/in/chaker-khachlek/">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="{SITE}about.html">
+    <meta property="og:title" content="Who is Chaker Khachlek?">
+    <meta property="og:description" content="{e(desc)}">
+    <meta property="og:image" content="{SITE}assets/img/photo_portfolio.png">
+    <meta property="profile:first_name" content="Chaker">
+    <meta property="profile:last_name" content="Khachlek">
+    <link rel="icon" href="assets/img/icons/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/img/icons/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+    <script type="application/ld+json">
+{ld}
+    </script>
+    <style>
+        body {{ margin: 0; background: #121212; color: #e5e7eb; font: 16px/1.7 "Fira Code", ui-monospace, monospace; }}
+        main {{ max-width: 820px; margin: 0 auto; padding: 48px 20px 64px; }}
+        a {{ color: #4ade80; }}
+        h1 {{ color: #fff; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; margin: 0 0 8px; }}
+        h1 span {{ color: #4ade80; }}
+        .lead {{ color: #9ca3af; margin: 0 0 32px; }}
+        section {{ border-top: 1px solid #2a2a2a; padding: 22px 0; }}
+        h2 {{ color: #fff; font-size: 1.15rem; margin: 0 0 8px; }}
+        p, li {{ color: #c5c9d0; }}
+        ul {{ padding-left: 20px; margin: 10px 0 0; }}
+        li {{ margin-bottom: 8px; }}
+        nav {{ margin-bottom: 32px; }}
+    </style>
+</head>
+
+<body>
+    <main>
+        <nav><a href="./">← chakerkhachlek.github.io</a></nav>
+        <h1>Who is Chaker Khachlek<span>?</span></h1>
+        <p class="lead">Short, factual answers, kept in sync with the portfolio.</p>
+{chr(10).join(body)}
+    </main>
+</body>
+
+</html>
+"""
+
+
 def llms_txt(projects, techs, certs, edu):
     lines = [
         "# Chaker Khachlek",
@@ -228,6 +360,7 @@ def llms_txt(projects, techs, certs, edu):
         "## Links",
         "",
         f"- [Portfolio]({SITE})",
+        f"- [Who is Chaker Khachlek? (facts page)]({SITE}about.html)",
         f"- [CV (English and French)]({SITE}cv.html)",
         f"- [Plain-text resume]({SITE}cv-ats.html)",
         "- [LinkedIn](https://www.linkedin.com/in/chaker-khachlek/)",
@@ -257,10 +390,10 @@ def llms_txt(projects, techs, certs, edu):
 
 def sitemap():
     """Every public HTML page; 404 pages and files under scripts/ are left out."""
-    pages = sorted(
+    pages = sorted({
         p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")
         if p.name != "404.html" and not p.relative_to(ROOT).parts[0].startswith((".", "scripts"))
-    )
+    } | {"about.html"})
     urls = [SITE + ("" if p == "index.html" else p) for p in pages]
     rows = "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -298,7 +431,8 @@ def main():
     page = replace_block(page, "certifications", certifications_html(certs))
     page = replace_block(page, "projects", projects_noscript(projects))
     page = replace_block(page, "technologies", technologies_noscript(techs))
-    outputs = {INDEX: page, ROOT / "llms.txt": llms_txt(projects, techs, certs, edu), ROOT / "sitemap.xml": sitemap()}
+    outputs = {INDEX: page, ROOT / "llms.txt": llms_txt(projects, techs, certs, edu), ROOT / "sitemap.xml": sitemap(),
+               ROOT / "about.html": about_page(projects, techs, certs, edu)}
 
     stale = [p for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
     if check:
