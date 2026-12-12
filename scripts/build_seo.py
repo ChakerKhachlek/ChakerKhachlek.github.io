@@ -42,7 +42,7 @@ PERSON = {
     "knowsLanguage": ["French", "English", "Arabic"],
     "mainEntityOfPage": SITE + "about.html",
     "url": SITE,
-    "image": SITE + "assets/img/photo_portfolio.png",
+    "image": SITE + "assets/img/photo_portfolio.jpg",
     "email": "mailto:chaker.khachlek@gmail.com",
     "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
     "sameAs": ["https://www.linkedin.com/in/chaker-khachlek/",
@@ -311,7 +311,7 @@ def about_page(projects, techs, certs, edu):
     <meta property="og:url" content="{SITE}about.html">
     <meta property="og:title" content="Who is Chaker Khachlek?">
     <meta property="og:description" content="{e(desc)}">
-    <meta property="og:image" content="{SITE}assets/img/photo_portfolio.png">
+    <meta property="og:image" content="{SITE}assets/img/photo_portfolio.jpg">
     <meta property="profile:first_name" content="Chaker">
     <meta property="profile:last_name" content="Khachlek">
     <link rel="icon" href="assets/img/icons/favicon.ico" sizes="any">
