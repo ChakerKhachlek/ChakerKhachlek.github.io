@@ -33,7 +33,7 @@ jobs:
       - name: Commit regenerated files
         id: commit
         run: |
-          git add index.html llms.txt sitemap.xml
+          git add index.html llms.txt sitemap.xml about.html
           if git diff --cached --quiet; then
             echo "Already up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -54,3 +54,14 @@ jobs:
 
       - name: Check every page has its SEO tags
         run: python3 scripts/build_seo.py --check
+
+      # Tell IndexNow search engines (Bing, Yandex, Seznam, Naver; Bing also feeds
+      # ChatGPT search and Copilot) that the pages changed. Google reads sitemap.xml.
+      - name: Ping IndexNow
+        if: github.ref == 'refs/heads/main'
+        run: |
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]+["https://chakerkhachlek.github.io/llms.txt"]))')
+          curl -sS -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"chakerkhachlek.github.io\",\"key\":\"c6b9b677fe730a80a6ffa8db1ff0d03b\",\"keyLocation\":\"https://chakerkhachlek.github.io/c6b9b677fe730a80a6ffa8db1ff0d03b.txt\",\"urlList\":$urls}" \
+            -w "IndexNow HTTP %{http_code}\n" || true

@@ -5,6 +5,7 @@
 ## Links
 
 - [Portfolio](https://chakerkhachlek.github.io/)
+- [Who is Chaker Khachlek? (facts page)](https://chakerkhachlek.github.io/about.html)
 - [CV (English and French)](https://chakerkhachlek.github.io/cv.html)
 - [Plain-text resume](https://chakerkhachlek.github.io/cv-ats.html)
 - [LinkedIn](https://www.linkedin.com/in/chaker-khachlek/)
